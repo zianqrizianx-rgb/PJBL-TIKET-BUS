@@ -1,0 +1,33 @@
+
+name: Build Program Pemesanan Bus
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Mengambil kode dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Menyiapkan compiler C++
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86_64-gcc
+
+      - name: Mengubah C++ menjadi EXE
+        shell: msys2 {0}
+        run: |
+          g++ -std=c++17 -O2 -static main.cpp -o pemesanan_bus.exe
+
+      - name: Menyimpan file EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Program-Pemesanan-Bus
+          path: pemesanan_bus.exe
